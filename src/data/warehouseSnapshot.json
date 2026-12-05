@@ -1,0 +1,1586 @@
+{
+  "meta": {
+    "runTag": "divvy-elt-20261118",
+    "cutoffWib": "2026-11-18",
+    "duckdbVersion": "2.0.0",
+    "pythonVersion": "3.14.0",
+    "memoryLimit": "2GB",
+    "threads": 2,
+    "dbSizeMb": 1031.55,
+    "rawCsvCount": 9,
+    "rawCsvBytes": 1005974481,
+    "rawCsvMb": 1005.97,
+    "gbfsCompressedBytes": 564782913,
+    "gbfsCompressedMb": 564.78,
+    "timings": {
+      "extractSec": 52.28,
+      "loadRawSec": 320.27,
+      "transformSilverSec": 186.28,
+      "transformGoldSec": 10.66,
+      "validateSec": 26.68,
+      "totalSec": 596.17
+    }
+  },
+  "reconciliation": {
+    "trips": {
+      "rawRows": 5028584,
+      "deduplicatedRows": 5028549,
+      "cleanRows": 4895598,
+      "monthlyViewTotal": 4895578,
+      "exactDupDropped": 35,
+      "durationBelowMinDropped": 128695,
+      "durationAboveMaxDropped": 4256,
+      "totalDropped": 132986,
+      "missingStartStationRaw": 1041301,
+      "missingEndStationRaw": 1090080
+    },
+    "gbfs": {
+      "payloads": 4647,
+      "totalStationRows": 9652644,
+      "inWindowSnapshots": 4645,
+      "outOfWindowSnapshots": 2,
+      "inWindowRows": 9648488,
+      "outOfWindowRows": 4156,
+      "inWindowObs": 9648488,
+      "freshObs": 5335522,
+      "staleObs": 4312966,
+      "operationalObs": 9588124,
+      "nonOperationalObs": 60364,
+      "allLowStockObs": 6520859,
+      "allValidLowStockPct": 67.58,
+      "freshOpValidObs": 5319655,
+      "freshOpLowStockObs": 2261931,
+      "freshOpLowStockPct": 42.52,
+      "avgBikesAllValid": 2.92,
+      "avgBikesFreshOp": 5.08,
+      "avgCapacityFreshOp": 15.7
+    },
+    "dimsAndMapping": {
+      "versionRows": 2166,
+      "distinctStations": 2083,
+      "changedVersions": 83,
+      "mappedStations": 1865,
+      "unmappedStations": 218,
+      "hourlyProfileRows": 313320,
+      "profilePeriod": "2026-07-01 / 2026-09-30",
+      "breakdown": [
+        {
+          "status": "mapped",
+          "method": "short_name_exact",
+          "stations": 1166
+        },
+        {
+          "status": "mapped",
+          "method": "name_and_coord_250m",
+          "stations": 699
+        },
+        {
+          "status": "unmapped",
+          "method": "none",
+          "stations": 218
+        }
+      ]
+    },
+    "gold": {
+      "stationMorningRows": 2083,
+      "stationMorningWithProfile": 1865,
+      "vTripMonthlyTotal": 4895578,
+      "vTripStationActivityRows": 1957,
+      "vStationAvailabilityRows": 2083,
+      "topTripStation": {
+        "station_id": "CHI01747",
+        "station_name": "Navy Pier",
+        "total_station_events": 112616
+      }
+    },
+    "fingerprints": {
+      "rawPreserved": true,
+      "before": {
+        "raw_trip_rows": {
+          "rows": 5028584,
+          "content_fingerprint": "8767227224086831502"
+        },
+        "raw_gbfs_payloads": {
+          "rows": 4647,
+          "content_fingerprint": "18188462167435148083"
+        }
+      },
+      "after": {
+        "raw_trip_rows": {
+          "rows": 5028584,
+          "content_fingerprint": "8767227224086831502"
+        },
+        "raw_gbfs_payloads": {
+          "rows": 4647,
+          "content_fingerprint": "18188462167435148083"
+        }
+      }
+    },
+    "crossCheck": [
+      {
+        "metric": "clean_fact_trip_rows",
+        "etlBaseline": 4895598,
+        "eltWarehouse": 4895598,
+        "match": true
+      },
+      {
+        "metric": "v_trip_monthly_sum",
+        "etlBaseline": 4895578,
+        "eltWarehouse": 4895578,
+        "match": true
+      },
+      {
+        "metric": "fact_station_snapshot_rows",
+        "etlBaseline": 9652644,
+        "eltWarehouse": 9652644,
+        "match": true
+      },
+      {
+        "metric": "unique_gbfs_snapshots",
+        "etlBaseline": 4647,
+        "eltWarehouse": 4647,
+        "match": true
+      },
+      {
+        "metric": "navy_pier_events",
+        "etlBaseline": 112616,
+        "eltWarehouse": 112616,
+        "match": true
+      }
+    ]
+  },
+  "monthly": [
+    {
+      "month": "2026-01",
+      "total": 133743,
+      "member": 109865,
+      "casual": 23878,
+      "ebike": 89967,
+      "classic": 43776,
+      "avgMin": 11.86
+    },
+    {
+      "month": "2026-02",
+      "total": 197317,
+      "member": 157240,
+      "casual": 40077,
+      "ebike": 130543,
+      "classic": 66774,
+      "avgMin": 11.45
+    },
+    {
+      "month": "2026-03",
+      "total": 308466,
+      "member": 223654,
+      "casual": 84812,
+      "ebike": 212636,
+      "classic": 95830,
+      "avgMin": 12.87
+    },
+    {
+      "month": "2026-04",
+      "total": 435478,
+      "member": 308460,
+      "casual": 127018,
+      "ebike": 302494,
+      "classic": 132984,
+      "avgMin": 13.04
+    },
+    {
+      "month": "2026-05",
+      "total": 635395,
+      "member": 399522,
+      "casual": 235873,
+      "ebike": 439986,
+      "classic": 195409,
+      "avgMin": 15.15
+    },
+    {
+      "month": "2026-06",
+      "total": 741382,
+      "member": 444152,
+      "casual": 297230,
+      "ebike": 514273,
+      "classic": 227109,
+      "avgMin": 15.5
+    },
+    {
+      "month": "2026-07",
+      "total": 846011,
+      "member": 500460,
+      "casual": 345551,
+      "ebike": 610144,
+      "classic": 235867,
+      "avgMin": 15.26
+    },
+    {
+      "month": "2026-08",
+      "total": 846510,
+      "member": 511009,
+      "casual": 335501,
+      "ebike": 623640,
+      "classic": 222870,
+      "avgMin": 14.89
+    },
+    {
+      "month": "2026-09",
+      "total": 751276,
+      "member": 467099,
+      "casual": 284177,
+      "ebike": 561999,
+      "classic": 189277,
+      "avgMin": 14.26
+    }
+  ],
+  "memberRideable": [
+    {
+      "riderType": "member",
+      "bikeType": "electric_bike",
+      "trips": 2155835,
+      "avgMin": 11.49,
+      "medMin": 8.62,
+      "sharePct": 44.04
+    },
+    {
+      "riderType": "casual",
+      "bikeType": "electric_bike",
+      "trips": 1329856,
+      "avgMin": 14.87,
+      "medMin": 10.33,
+      "sharePct": 27.16
+    },
+    {
+      "riderType": "member",
+      "bikeType": "classic_bike",
+      "trips": 965633,
+      "avgMin": 13.9,
+      "medMin": 9.35,
+      "sharePct": 19.72
+    },
+    {
+      "riderType": "casual",
+      "bikeType": "classic_bike",
+      "trips": 444274,
+      "avgMin": 28.99,
+      "medMin": 15.95,
+      "sharePct": 9.07
+    }
+  ],
+  "hourly": [
+    {
+      "hour": 0,
+      "weekday": 43734,
+      "weekend": 25530,
+      "member": 29839,
+      "casual": 39425
+    },
+    {
+      "hour": 1,
+      "weekday": 27082,
+      "weekend": 16852,
+      "member": 18233,
+      "casual": 25701
+    },
+    {
+      "hour": 2,
+      "weekday": 15319,
+      "weekend": 10922,
+      "member": 10519,
+      "casual": 15722
+    },
+    {
+      "hour": 3,
+      "weekday": 9683,
+      "weekend": 6905,
+      "member": 7142,
+      "casual": 9446
+    },
+    {
+      "hour": 4,
+      "weekday": 9818,
+      "weekend": 5384,
+      "member": 7930,
+      "casual": 7272
+    },
+    {
+      "hour": 5,
+      "weekday": 32760,
+      "weekend": 9641,
+      "member": 30456,
+      "casual": 11945
+    },
+    {
+      "hour": 6,
+      "weekday": 89064,
+      "weekend": 23825,
+      "member": 88731,
+      "casual": 24158
+    },
+    {
+      "hour": 7,
+      "weekday": 171745,
+      "weekend": 42677,
+      "member": 172676,
+      "casual": 41746
+    },
+    {
+      "hour": 8,
+      "weekday": 225702,
+      "weekend": 58580,
+      "member": 223532,
+      "casual": 60750
+    },
+    {
+      "hour": 9,
+      "weekday": 146782,
+      "weekend": 51256,
+      "member": 140133,
+      "casual": 57905
+    },
+    {
+      "hour": 10,
+      "weekday": 130873,
+      "weekend": 58164,
+      "member": 119582,
+      "casual": 69455
+    },
+    {
+      "hour": 11,
+      "weekday": 158601,
+      "weekend": 69006,
+      "member": 138439,
+      "casual": 89168
+    },
+    {
+      "hour": 12,
+      "weekday": 187933,
+      "weekend": 79987,
+      "member": 160077,
+      "casual": 107843
+    },
+    {
+      "hour": 13,
+      "weekday": 190495,
+      "weekend": 81989,
+      "member": 158601,
+      "casual": 113883
+    },
+    {
+      "hour": 14,
+      "weekday": 193692,
+      "weekend": 81852,
+      "member": 158722,
+      "casual": 116822
+    },
+    {
+      "hour": 15,
+      "weekday": 239670,
+      "weekend": 91943,
+      "member": 201933,
+      "casual": 129680
+    },
+    {
+      "hour": 16,
+      "weekday": 332781,
+      "weekend": 113877,
+      "member": 293342,
+      "casual": 153316
+    },
+    {
+      "hour": 17,
+      "weekday": 384949,
+      "weekend": 122955,
+      "member": 338531,
+      "casual": 169373
+    },
+    {
+      "hour": 18,
+      "weekday": 315561,
+      "weekend": 101663,
+      "member": 268699,
+      "casual": 148525
+    },
+    {
+      "hour": 19,
+      "weekday": 229266,
+      "weekend": 72436,
+      "member": 188289,
+      "casual": 113413
+    },
+    {
+      "hour": 20,
+      "weekday": 166969,
+      "weekend": 52740,
+      "member": 134745,
+      "casual": 84964
+    },
+    {
+      "hour": 21,
+      "weekday": 138219,
+      "weekend": 41697,
+      "member": 106464,
+      "casual": 73452
+    },
+    {
+      "hour": 22,
+      "weekday": 110970,
+      "weekend": 30563,
+      "member": 77198,
+      "casual": 64335
+    },
+    {
+      "hour": 23,
+      "weekday": 76650,
+      "weekend": 16836,
+      "member": 47655,
+      "casual": 45831
+    }
+  ],
+  "gbfsDaily": [
+    {
+      "dateWib": "2026-10-17",
+      "snapshots": 168,
+      "stationObs": 348432,
+      "freshPct": 55.0,
+      "allValidLowPct": 67.41,
+      "freshOpLowPct": 41.82,
+      "avgBikes": 2.95
+    },
+    {
+      "dateWib": "2026-10-18",
+      "snapshots": 168,
+      "stationObs": 348432,
+      "freshPct": 54.84,
+      "allValidLowPct": 68.59,
+      "freshOpLowPct": 44.48,
+      "avgBikes": 2.88
+    },
+    {
+      "dateWib": "2026-10-19",
+      "snapshots": 168,
+      "stationObs": 348432,
+      "freshPct": 55.44,
+      "allValidLowPct": 67.55,
+      "freshOpLowPct": 42.5,
+      "avgBikes": 2.93
+    },
+    {
+      "dateWib": "2026-10-20",
+      "snapshots": 162,
+      "stationObs": 335988,
+      "freshPct": 55.33,
+      "allValidLowPct": 67.2,
+      "freshOpLowPct": 41.69,
+      "avgBikes": 2.97
+    },
+    {
+      "dateWib": "2026-10-21",
+      "snapshots": 161,
+      "stationObs": 333914,
+      "freshPct": 55.49,
+      "allValidLowPct": 66.68,
+      "freshOpLowPct": 40.77,
+      "avgBikes": 2.99
+    },
+    {
+      "dateWib": "2026-10-22",
+      "snapshots": 167,
+      "stationObs": 346525,
+      "freshPct": 55.54,
+      "allValidLowPct": 66.79,
+      "freshOpLowPct": 41.08,
+      "avgBikes": 2.96
+    },
+    {
+      "dateWib": "2026-10-23",
+      "snapshots": 168,
+      "stationObs": 348768,
+      "freshPct": 55.4,
+      "allValidLowPct": 69.13,
+      "freshOpLowPct": 45.4,
+      "avgBikes": 2.74
+    },
+    {
+      "dateWib": "2026-10-24",
+      "snapshots": 168,
+      "stationObs": 348768,
+      "freshPct": 55.31,
+      "allValidLowPct": 69.34,
+      "freshOpLowPct": 45.83,
+      "avgBikes": 2.78
+    },
+    {
+      "dateWib": "2026-10-25",
+      "snapshots": 167,
+      "stationObs": 346692,
+      "freshPct": 55.57,
+      "allValidLowPct": 70.52,
+      "freshOpLowPct": 48.0,
+      "avgBikes": 2.67
+    },
+    {
+      "dateWib": "2026-10-26",
+      "snapshots": 168,
+      "stationObs": 348768,
+      "freshPct": 55.54,
+      "allValidLowPct": 70.04,
+      "freshOpLowPct": 47.03,
+      "avgBikes": 2.72
+    },
+    {
+      "dateWib": "2026-10-27",
+      "snapshots": 168,
+      "stationObs": 348768,
+      "freshPct": 55.44,
+      "allValidLowPct": 68.21,
+      "freshOpLowPct": 43.5,
+      "avgBikes": 2.82
+    },
+    {
+      "dateWib": "2026-10-28",
+      "snapshots": 166,
+      "stationObs": 344616,
+      "freshPct": 55.56,
+      "allValidLowPct": 67.33,
+      "freshOpLowPct": 42.29,
+      "avgBikes": 2.91
+    },
+    {
+      "dateWib": "2026-10-29",
+      "snapshots": 1,
+      "stationObs": 2077,
+      "freshPct": 55.37,
+      "allValidLowPct": 68.42,
+      "freshOpLowPct": 43.99,
+      "avgBikes": 2.92
+    },
+    {
+      "dateWib": "2026-10-30",
+      "snapshots": 157,
+      "stationObs": 326089,
+      "freshPct": 55.12,
+      "allValidLowPct": 68.26,
+      "freshOpLowPct": 43.44,
+      "avgBikes": 2.86
+    },
+    {
+      "dateWib": "2026-10-31",
+      "snapshots": 168,
+      "stationObs": 349104,
+      "freshPct": 55.49,
+      "allValidLowPct": 66.87,
+      "freshOpLowPct": 41.19,
+      "avgBikes": 2.99
+    },
+    {
+      "dateWib": "2026-11-01",
+      "snapshots": 168,
+      "stationObs": 349104,
+      "freshPct": 55.45,
+      "allValidLowPct": 67.87,
+      "freshOpLowPct": 43.11,
+      "avgBikes": 2.88
+    },
+    {
+      "dateWib": "2026-11-02",
+      "snapshots": 164,
+      "stationObs": 340792,
+      "freshPct": 55.05,
+      "allValidLowPct": 68.06,
+      "freshOpLowPct": 43.15,
+      "avgBikes": 2.89
+    },
+    {
+      "dateWib": "2026-11-04",
+      "snapshots": 164,
+      "stationObs": 340956,
+      "freshPct": 54.99,
+      "allValidLowPct": 68.8,
+      "freshOpLowPct": 44.6,
+      "avgBikes": 2.86
+    },
+    {
+      "dateWib": "2026-11-05",
+      "snapshots": 165,
+      "stationObs": 343035,
+      "freshPct": 54.99,
+      "allValidLowPct": 68.66,
+      "freshOpLowPct": 43.84,
+      "avgBikes": 2.87
+    },
+    {
+      "dateWib": "2026-11-06",
+      "snapshots": 167,
+      "stationObs": 347193,
+      "freshPct": 54.51,
+      "allValidLowPct": 67.64,
+      "freshOpLowPct": 41.6,
+      "avgBikes": 2.94
+    },
+    {
+      "dateWib": "2026-11-09",
+      "snapshots": 168,
+      "stationObs": 349272,
+      "freshPct": 55.24,
+      "allValidLowPct": 68.91,
+      "freshOpLowPct": 44.66,
+      "avgBikes": 2.81
+    },
+    {
+      "dateWib": "2026-11-10",
+      "snapshots": 167,
+      "stationObs": 347193,
+      "freshPct": 55.03,
+      "allValidLowPct": 68.13,
+      "freshOpLowPct": 43.45,
+      "avgBikes": 2.9
+    },
+    {
+      "dateWib": "2026-11-12",
+      "snapshots": 167,
+      "stationObs": 347193,
+      "freshPct": 55.17,
+      "allValidLowPct": 65.8,
+      "freshOpLowPct": 39.44,
+      "avgBikes": 3.08
+    },
+    {
+      "dateWib": "2026-11-13",
+      "snapshots": 162,
+      "stationObs": 336798,
+      "freshPct": 55.45,
+      "allValidLowPct": 66.02,
+      "freshOpLowPct": 40.16,
+      "avgBikes": 3.05
+    },
+    {
+      "dateWib": "2026-11-14",
+      "snapshots": 161,
+      "stationObs": 334719,
+      "freshPct": 55.4,
+      "allValidLowPct": 65.35,
+      "freshOpLowPct": 38.77,
+      "avgBikes": 3.06
+    },
+    {
+      "dateWib": "2026-11-15",
+      "snapshots": 166,
+      "stationObs": 345114,
+      "freshPct": 55.64,
+      "allValidLowPct": 65.38,
+      "freshOpLowPct": 39.3,
+      "avgBikes": 3.02
+    },
+    {
+      "dateWib": "2026-11-16",
+      "snapshots": 167,
+      "stationObs": 347193,
+      "freshPct": 55.61,
+      "allValidLowPct": 65.73,
+      "freshOpLowPct": 39.45,
+      "avgBikes": 3.08
+    },
+    {
+      "dateWib": "2026-11-17",
+      "snapshots": 167,
+      "stationObs": 347193,
+      "freshPct": 55.43,
+      "allValidLowPct": 66.33,
+      "freshOpLowPct": 40.56,
+      "avgBikes": 3.09
+    },
+    {
+      "dateWib": "2026-11-18",
+      "snapshots": 167,
+      "stationObs": 347360,
+      "freshPct": 55.38,
+      "allValidLowPct": 65.63,
+      "freshOpLowPct": 39.26,
+      "avgBikes": 3.07
+    }
+  ],
+  "topTripStations": [
+    {
+      "stationId": "CHI01747",
+      "stationName": "Navy Pier",
+      "lat": 41.89228,
+      "lon": -87.61204,
+      "tripsStarted": 56474,
+      "tripsEnded": 56142,
+      "totalEvents": 112616,
+      "netFlow": -332
+    },
+    {
+      "stationId": "CHI00374",
+      "stationName": "DuSable Lake Shore Dr & Monroe St",
+      "lat": 41.88096,
+      "lon": -87.61674,
+      "tripsStarted": 30535,
+      "tripsEnded": 29092,
+      "totalEvents": 59627,
+      "netFlow": -1443
+    },
+    {
+      "stationId": "CHI00252",
+      "stationName": "Michigan Ave & Oak St",
+      "lat": 41.90096,
+      "lon": -87.62378,
+      "tripsStarted": 29319,
+      "tripsEnded": 29272,
+      "totalEvents": 58591,
+      "netFlow": -47
+    },
+    {
+      "stationId": "CHI00525",
+      "stationName": "DuSable Lake Shore Dr & North Blvd",
+      "lat": 41.91172,
+      "lon": -87.6268,
+      "tripsStarted": 27370,
+      "tripsEnded": 28655,
+      "totalEvents": 56025,
+      "netFlow": 1285
+    },
+    {
+      "stationId": "CHI01772",
+      "stationName": "State St & Chicago Ave",
+      "lat": 41.89662,
+      "lon": -87.62858,
+      "tripsStarted": 24352,
+      "tripsEnded": 24523,
+      "totalEvents": 48875,
+      "netFlow": 171
+    },
+    {
+      "stationId": "CHI00420",
+      "stationName": "Theater on the Lake",
+      "lat": 41.92628,
+      "lon": -87.63083,
+      "tripsStarted": 23169,
+      "tripsEnded": 24166,
+      "totalEvents": 47335,
+      "netFlow": 997
+    },
+    {
+      "stationId": "CHI00396",
+      "stationName": "Wells St & Concord Ln",
+      "lat": 41.91213,
+      "lon": -87.63466,
+      "tripsStarted": 22671,
+      "tripsEnded": 22732,
+      "totalEvents": 45403,
+      "netFlow": 61
+    },
+    {
+      "stationId": "CHI02181",
+      "stationName": "Kingsbury St & Kinzie St 2",
+      "lat": 41.88919,
+      "lon": -87.63839,
+      "tripsStarted": 22813,
+      "tripsEnded": 22584,
+      "totalEvents": 45397,
+      "netFlow": -229
+    },
+    {
+      "stationId": "CHI00498",
+      "stationName": "Canal St & Madison St",
+      "lat": 41.88241,
+      "lon": -87.63977,
+      "tripsStarted": 22747,
+      "tripsEnded": 22625,
+      "totalEvents": 45372,
+      "netFlow": -122
+    },
+    {
+      "stationId": "CHI00540",
+      "stationName": "Wells St & Elm St",
+      "lat": 41.90322,
+      "lon": -87.63432,
+      "tripsStarted": 21971,
+      "tripsEnded": 21773,
+      "totalEvents": 43744,
+      "netFlow": -198
+    },
+    {
+      "stationId": "CHI02196",
+      "stationName": "Clinton St & Washington Blvd 2",
+      "lat": 41.88338,
+      "lon": -87.64117,
+      "tripsStarted": 21385,
+      "tripsEnded": 21407,
+      "totalEvents": 42792,
+      "netFlow": 22
+    },
+    {
+      "stationId": "CHI01742",
+      "stationName": "Millennium Park",
+      "lat": 41.88103,
+      "lon": -87.62408,
+      "tripsStarted": 21033,
+      "tripsEnded": 20820,
+      "totalEvents": 41853,
+      "netFlow": -213
+    },
+    {
+      "stationId": "CHI00332",
+      "stationName": "Wells St & Hubbard St",
+      "lat": 41.88991,
+      "lon": -87.63427,
+      "tripsStarted": 20911,
+      "tripsEnded": 20296,
+      "totalEvents": 41207,
+      "netFlow": -615
+    },
+    {
+      "stationId": "CHI01091",
+      "stationName": "Clinton St & Jackson Blvd",
+      "lat": 41.87832,
+      "lon": -87.64098,
+      "tripsStarted": 20251,
+      "tripsEnded": 20198,
+      "totalEvents": 40449,
+      "netFlow": -53
+    },
+    {
+      "stationId": "CHI00474",
+      "stationName": "Clark St & Armitage Ave",
+      "lat": 41.91831,
+      "lon": -87.63628,
+      "tripsStarted": 19765,
+      "tripsEnded": 19745,
+      "totalEvents": 39510,
+      "netFlow": -20
+    },
+    {
+      "stationId": "CHI00413",
+      "stationName": "Clark St & Lincoln Ave",
+      "lat": 41.91569,
+      "lon": -87.6346,
+      "tripsStarted": 19090,
+      "tripsEnded": 19160,
+      "totalEvents": 38250,
+      "netFlow": 70
+    },
+    {
+      "stationId": "CHI00330",
+      "stationName": "McClurg Ct & Ohio St",
+      "lat": 41.89259,
+      "lon": -87.61729,
+      "tripsStarted": 19103,
+      "tripsEnded": 18997,
+      "totalEvents": 38100,
+      "netFlow": -106
+    },
+    {
+      "stationId": "CHI00233",
+      "stationName": "Clinton St & Madison St",
+      "lat": 41.88166,
+      "lon": -87.64115,
+      "tripsStarted": 18827,
+      "tripsEnded": 18669,
+      "totalEvents": 37496,
+      "netFlow": -158
+    },
+    {
+      "stationId": "CHI00294",
+      "stationName": "Wells St & Huron St",
+      "lat": 41.8948,
+      "lon": -87.63437,
+      "tripsStarted": 19191,
+      "tripsEnded": 18213,
+      "totalEvents": 37404,
+      "netFlow": -978
+    },
+    {
+      "stationId": "CHI00299",
+      "stationName": "Kingsbury St & Kinzie St 1",
+      "lat": 41.88907,
+      "lon": -87.63835,
+      "tripsStarted": 18814,
+      "tripsEnded": 18122,
+      "totalEvents": 36936,
+      "netFlow": -692
+    }
+  ],
+  "morningPriorityStations": [
+    {
+      "stationId": "a3a9892f-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "DuSable Lake Shore Dr & North Blvd",
+      "capacity": 39,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 6.3,
+      "avgDocks": 30.73,
+      "lowStockPct": 67.88,
+      "freshPct": 100.0,
+      "avgHistDep": 13.16,
+      "avgHistArr": 15.48,
+      "avgHistNetOutflow": -2.32,
+      "priorityScore": 893.4
+    },
+    {
+      "stationId": "2243454367036320744",
+      "stationName": "North Ave Beach",
+      "capacity": 42,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 6.03,
+      "avgDocks": 33.19,
+      "lowStockPct": 73.15,
+      "freshPct": 100.0,
+      "avgHistDep": 10.01,
+      "avgHistArr": 13.66,
+      "avgHistNetOutflow": -3.65,
+      "priorityScore": 732.5
+    },
+    {
+      "stationId": "2161159315996441640",
+      "stationName": "Kingsbury St & Kinzie St 2",
+      "capacity": 32,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 5.24,
+      "avgDocks": 24.04,
+      "lowStockPct": 68.44,
+      "freshPct": 100.0,
+      "avgHistDep": 10.11,
+      "avgHistArr": 7.88,
+      "avgHistNetOutflow": 2.23,
+      "priorityScore": 691.6
+    },
+    {
+      "stationId": "a3a37378-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Shedd Aquarium",
+      "capacity": 55,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 5.78,
+      "avgDocks": 44.77,
+      "lowStockPct": 82.95,
+      "freshPct": 100.0,
+      "avgHistDep": 8.23,
+      "avgHistArr": 6.65,
+      "avgHistNetOutflow": 1.58,
+      "priorityScore": 683.0
+    },
+    {
+      "stationId": "a3a4d588-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "DuSable Lake Shore Dr & Monroe St",
+      "capacity": 39,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 9.5,
+      "avgDocks": 25.82,
+      "lowStockPct": 45.27,
+      "freshPct": 100.0,
+      "avgHistDep": 13.81,
+      "avgHistArr": 14.64,
+      "avgHistNetOutflow": -0.83,
+      "priorityScore": 625.1
+    },
+    {
+      "stationId": "a3a78bc0-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Columbus Dr & Randolph St",
+      "capacity": 72,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 5.07,
+      "avgDocks": 46.5,
+      "lowStockPct": 88.12,
+      "freshPct": 99.53,
+      "avgHistDep": 6.69,
+      "avgHistArr": 5.39,
+      "avgHistNetOutflow": 1.3,
+      "priorityScore": 589.2
+    },
+    {
+      "stationId": "a3a5eb69-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Kingsbury St & Kinzie St 1",
+      "capacity": 27,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 5.4,
+      "avgDocks": 17.76,
+      "lowStockPct": 58.9,
+      "freshPct": 97.05,
+      "avgHistDep": 9.86,
+      "avgHistArr": 7.1,
+      "avgHistNetOutflow": 2.75,
+      "priorityScore": 580.5
+    },
+    {
+      "stationId": "a3a38363-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Dusable Harbor",
+      "capacity": 39,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 6.46,
+      "avgDocks": 25.98,
+      "lowStockPct": 65.75,
+      "freshPct": 100.0,
+      "avgHistDep": 8.37,
+      "avgHistArr": 9.17,
+      "avgHistNetOutflow": -0.8,
+      "priorityScore": 550.5
+    },
+    {
+      "stationId": "a3a7e19b-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Wells St & Hubbard St",
+      "capacity": 42,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 10.5,
+      "avgDocks": 27.41,
+      "lowStockPct": 46.26,
+      "freshPct": 100.0,
+      "avgHistDep": 11.44,
+      "avgHistArr": 7.79,
+      "avgHistNetOutflow": 3.66,
+      "priorityScore": 529.4
+    },
+    {
+      "stationId": "a3a8999a-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Montrose Harbor",
+      "capacity": 31,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 6.48,
+      "avgDocks": 23.35,
+      "lowStockPct": 53.82,
+      "freshPct": 100.0,
+      "avgHistDep": 9.67,
+      "avgHistArr": 10.37,
+      "avgHistNetOutflow": -0.7,
+      "priorityScore": 520.4
+    },
+    {
+      "stationId": "2074213565581244760",
+      "stationName": "Wells St & Huron St",
+      "capacity": 28,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 5.46,
+      "avgDocks": 19.17,
+      "lowStockPct": 59.68,
+      "freshPct": 100.0,
+      "avgHistDep": 8.66,
+      "avgHistArr": 8.23,
+      "avgHistNetOutflow": 0.43,
+      "priorityScore": 516.7
+    },
+    {
+      "stationId": "a3a4591a-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Larrabee St & Kingsbury St 1",
+      "capacity": 43,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 8.66,
+      "avgDocks": 31.54,
+      "lowStockPct": 61.08,
+      "freshPct": 100.0,
+      "avgHistDep": 8.02,
+      "avgHistArr": 2.18,
+      "avgHistNetOutflow": 5.83,
+      "priorityScore": 489.8
+    },
+    {
+      "stationId": "a3a4ea00-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Daley Center Plaza",
+      "capacity": 60,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 14.08,
+      "avgDocks": 34.83,
+      "lowStockPct": 48.68,
+      "freshPct": 100.0,
+      "avgHistDep": 10.04,
+      "avgHistArr": 4.86,
+      "avgHistNetOutflow": 5.18,
+      "priorityScore": 488.6
+    },
+    {
+      "stationId": "a3a53d70-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "McClurg Ct & Ohio St",
+      "capacity": 19,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 4.41,
+      "avgDocks": 10.29,
+      "lowStockPct": 49.28,
+      "freshPct": 100.0,
+      "avgHistDep": 9.61,
+      "avgHistArr": 9.74,
+      "avgHistNetOutflow": -0.13,
+      "priorityScore": 473.8
+    },
+    {
+      "stationId": "a3a845b0-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Pine Grove Ave & Waveland Ave",
+      "capacity": 23,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 3.8,
+      "avgDocks": 16.71,
+      "lowStockPct": 66.59,
+      "freshPct": 98.71,
+      "avgHistDep": 7.09,
+      "avgHistArr": 7.65,
+      "avgHistNetOutflow": -0.56,
+      "priorityScore": 472.3
+    },
+    {
+      "stationId": "a3a523a6-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Clark St & Armitage Ave",
+      "capacity": 31,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 7.85,
+      "avgDocks": 18.96,
+      "lowStockPct": 50.33,
+      "freshPct": 100.0,
+      "avgHistDep": 8.96,
+      "avgHistArr": 10.5,
+      "avgHistNetOutflow": -1.54,
+      "priorityScore": 450.9
+    },
+    {
+      "stationId": "a3a9e44a-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Franklin St & Monroe St",
+      "capacity": 48,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 7.48,
+      "avgDocks": 28.72,
+      "lowStockPct": 69.32,
+      "freshPct": 100.0,
+      "avgHistDep": 6.44,
+      "avgHistArr": 1.5,
+      "avgHistNetOutflow": 4.93,
+      "priorityScore": 446.1
+    },
+    {
+      "stationId": "a3a5428e-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Orleans St & Merchandise Mart Plaza",
+      "capacity": 54,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 6.33,
+      "avgDocks": 28.93,
+      "lowStockPct": 70.89,
+      "freshPct": 100.0,
+      "avgHistDep": 6.25,
+      "avgHistArr": 3.7,
+      "avgHistNetOutflow": 2.56,
+      "priorityScore": 443.2
+    },
+    {
+      "stationId": "2214937939270373542",
+      "stationName": "Dearborn St & Erie St",
+      "capacity": 42,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 9.74,
+      "avgDocks": 26.68,
+      "lowStockPct": 52.94,
+      "freshPct": 100.0,
+      "avgHistDep": 8.19,
+      "avgHistArr": 8.93,
+      "avgHistNetOutflow": -0.74,
+      "priorityScore": 433.6
+    },
+    {
+      "stationId": "a3a79fdc-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Wabash Ave & Grand Ave",
+      "capacity": 42,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 8.79,
+      "avgDocks": 28.67,
+      "lowStockPct": 57.85,
+      "freshPct": 100.0,
+      "avgHistDep": 7.3,
+      "avgHistArr": 6.63,
+      "avgHistNetOutflow": 0.67,
+      "priorityScore": 422.5
+    },
+    {
+      "stationId": "a3a4cb42-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Kingsbury St & Erie St",
+      "capacity": 23,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 5.16,
+      "avgDocks": 12.43,
+      "lowStockPct": 52.08,
+      "freshPct": 100.0,
+      "avgHistDep": 7.92,
+      "avgHistArr": 7.27,
+      "avgHistNetOutflow": 0.65,
+      "priorityScore": 412.5
+    },
+    {
+      "stationId": "a3a482fb-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Desplaines St & Kinzie St",
+      "capacity": 27,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 6.49,
+      "avgDocks": 14.66,
+      "lowStockPct": 50.76,
+      "freshPct": 100.0,
+      "avgHistDep": 7.85,
+      "avgHistArr": 7.73,
+      "avgHistNetOutflow": 0.12,
+      "priorityScore": 398.4
+    },
+    {
+      "stationId": "a3a41af5-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Franklin St & Jackson Blvd",
+      "capacity": 39,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 10.35,
+      "avgDocks": 23.29,
+      "lowStockPct": 55.39,
+      "freshPct": 100.0,
+      "avgHistDep": 7.12,
+      "avgHistArr": 3.09,
+      "avgHistNetOutflow": 4.03,
+      "priorityScore": 394.1
+    },
+    {
+      "stationId": "a3a53324-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Field Museum",
+      "capacity": 55,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 9.95,
+      "avgDocks": 41.69,
+      "lowStockPct": 62.76,
+      "freshPct": 99.98,
+      "avgHistDep": 6.12,
+      "avgHistArr": 3.96,
+      "avgHistNetOutflow": 2.16,
+      "priorityScore": 383.9
+    },
+    {
+      "stationId": "a3a6f7a5-a135-11e9-9cda-0a87ae2ba916",
+      "stationName": "Franklin St & Lake St",
+      "capacity": 40,
+      "snapshotsInWindow": 4645,
+      "avgBikes": 7.34,
+      "avgDocks": 29.94,
+      "lowStockPct": 65.58,
+      "freshPct": 100.0,
+      "avgHistDep": 5.82,
+      "avgHistArr": 1.92,
+      "avgHistNetOutflow": 3.9,
+      "priorityScore": 381.9
+    }
+  ],
+  "warehouseCatalog": [
+    {
+      "schema": "raw",
+      "name": "gbfs_payloads",
+      "fullName": "raw.gbfs_payloads",
+      "objectType": "TABLE",
+      "rows": 4647,
+      "columns": 10,
+      "grain": "1 snapshot archive",
+      "idDesc": "Payload GBFS terstruktur native nested STRUCT berdaun VARCHAR sebelum UNNEST.",
+      "enDesc": "One row per GBFS snapshot payload stored as DuckDB nested STRUCT with VARCHAR leaves before UNNEST."
+    },
+    {
+      "schema": "raw",
+      "name": "trip_rows",
+      "fullName": "raw.trip_rows",
+      "objectType": "TABLE",
+      "rows": 5028584,
+      "columns": 16,
+      "grain": "1 raw CSV line",
+      "idDesc": "Seluruh baris CSV perjalanan mentah dalam tipe VARCHAR tanpa pembersihan.",
+      "enDesc": "Verbatim raw CSV trip lines stored as VARCHAR with source file and SHA-256 hash."
+    },
+    {
+      "schema": "core",
+      "name": "dim_station_version",
+      "fullName": "core.dim_station_version",
+      "objectType": "TABLE",
+      "rows": 2166,
+      "columns": 12,
+      "grain": "(station_id, version_num)",
+      "idDesc": "Riwayat versi metadata stasiun SCD Type 2 (Gaps & Islands) berdasarkan observasi aktual.",
+      "enDesc": "SCD Type 2 station metadata history tracking capacity, coordinate, and name revisions over time."
+    },
+    {
+      "schema": "core",
+      "name": "fact_station_snapshot",
+      "fullName": "core.fact_station_snapshot",
+      "objectType": "TABLE",
+      "rows": 9652644,
+      "columns": 28,
+      "grain": "(snapshot_utc, station_id)",
+      "idDesc": "Observasi stok per stasiun dan waktu dengan penanda freshness, operasional, dan stok rendah.",
+      "enDesc": "Per-station telemetry rows stamped with collection window, freshness, operational, and low-stock flags."
+    },
+    {
+      "schema": "core",
+      "name": "fact_trip",
+      "fullName": "core.fact_trip",
+      "objectType": "TABLE",
+      "rows": 4895598,
+      "columns": 21,
+      "grain": "1 unique ride_id",
+      "idDesc": "Perjalanan bersih terdeduplikasi dengan durasi valid 1 hingga 1.440 menit.",
+      "enDesc": "Deduplicated trips with validated timestamps and 1 to 1,440 minute trip duration bounds."
+    },
+    {
+      "schema": "core",
+      "name": "station_hourly_profile",
+      "fullName": "core.station_hourly_profile",
+      "objectType": "TABLE",
+      "rows": 313320,
+      "columns": 10,
+      "grain": "(station_id, day_of_week, hour)",
+      "idDesc": "Rata-rata keberangkatan dan kedatangan per stasiun, hari, dan jam lokal Chicago (Jul-Sep).",
+      "enDesc": "Mean hourly departure and arrival baseline per mapped station across Chicago weekday and hour slots."
+    },
+    {
+      "schema": "core",
+      "name": "station_id_mapping",
+      "fullName": "core.station_id_mapping",
+      "objectType": "TABLE",
+      "rows": 2083,
+      "columns": 8,
+      "grain": "1 gbfs_station_id",
+      "idDesc": "Jembatan aman 1-ke-1 antara ID historis CSV dan UUID GBFS (short_name + nama <= 250 m).",
+      "enDesc": "Safe 1-to-1 cross-walk linking legacy CSV station IDs to GBFS UUIDs via short_name and <= 250 m spatial match."
+    },
+    {
+      "schema": "mart",
+      "name": "station_morning",
+      "fullName": "mart.station_morning",
+      "objectType": "TABLE",
+      "rows": 2083,
+      "columns": 27,
+      "grain": "1 gbfs station_id",
+      "idDesc": "Ringkasan operasional jendela pagi dengan profil arus historis via left join non-multiplikatif.",
+      "enDesc": "Operational station summary joined to historical outflow baseline without multiplying rows."
+    },
+    {
+      "schema": "mart",
+      "name": "v_station_availability",
+      "fullName": "mart.v_station_availability",
+      "objectType": "VIEW",
+      "rows": 2083,
+      "columns": 16,
+      "grain": "1 gbfs station_id",
+      "idDesc": "Statistik ketersediaan sepeda, dock kosong, dan rasio stok rendah per stasiun GBFS.",
+      "enDesc": "Bike availability averages, empty dock space, and low-stock ratios per GBFS station."
+    },
+    {
+      "schema": "mart",
+      "name": "v_station_latest_status",
+      "fullName": "mart.v_station_latest_status",
+      "objectType": "VIEW",
+      "rows": 2083,
+      "columns": 28,
+      "grain": "1 latest station snapshot",
+      "idDesc": "Kondisi snapshot paling akhir pada masing-masing dari 2.083 stasiun terpantau.",
+      "enDesc": "Most recent observed state for each of the 2,083 monitored stations."
+    },
+    {
+      "schema": "mart",
+      "name": "v_trip_hourly",
+      "fullName": "mart.v_trip_hourly",
+      "objectType": "VIEW",
+      "rows": 672,
+      "columns": 7,
+      "grain": "(dow, hour, rider, bike_type)",
+      "idDesc": "Distribusi ritme jam Chicago untuk perbandingan hari kerja vs akhir pekan.",
+      "enDesc": "Hourly Chicago demand profile segmenting weekday commuters from weekend riders."
+    },
+    {
+      "schema": "mart",
+      "name": "v_trip_monthly",
+      "fullName": "mart.v_trip_monthly",
+      "objectType": "VIEW",
+      "rows": 36,
+      "columns": 6,
+      "grain": "(month, rider, bike_type)",
+      "idDesc": "Agregasi volume bulanan, rata-rata durasi, dan median durasi perjalanan Jan-Sep 2026.",
+      "enDesc": "Monthly ride counts alongside mean and median trip durations across Jan-Sep 2026."
+    },
+    {
+      "schema": "mart",
+      "name": "v_trip_station_activity",
+      "fullName": "mart.v_trip_station_activity",
+      "objectType": "VIEW",
+      "rows": 1957,
+      "columns": 7,
+      "grain": "1 trip station_id",
+      "idDesc": "Total keberangkatan, kedatangan, dan total event aktivitas per stasiun historis.",
+      "enDesc": "Aggregated starts, arrivals, and total trip events per historical Divvy station ID."
+    },
+    {
+      "schema": "ops",
+      "name": "ingest_manifest",
+      "fullName": "ops.ingest_manifest",
+      "objectType": "TABLE",
+      "rows": 4656,
+      "columns": 8,
+      "grain": "1 ingested source file",
+      "idDesc": "Catatan setiap file CSV dan arsip GBFS yang dimuat beserta SHA-256 dan jumlah record.",
+      "enDesc": "Complete file-level ingestion manifest tracking SHA-256 digest and raw record count."
+    },
+    {
+      "schema": "ops",
+      "name": "run_audit",
+      "fullName": "ops.run_audit",
+      "objectType": "TABLE",
+      "rows": 1,
+      "columns": 17,
+      "grain": "1 pipeline execution",
+      "idDesc": "Ringkasan audit eksekusi lengkap termasuk rekonsiliasi jumlah baris dan status keseluruhan.",
+      "enDesc": "Execution audit summary recording end-to-end row counts and overall verification status."
+    },
+    {
+      "schema": "ops",
+      "name": "validation_checks",
+      "fullName": "ops.validation_checks",
+      "objectType": "TABLE",
+      "rows": 16,
+      "columns": 6,
+      "grain": "1 automated check",
+      "idDesc": "Hasil 16 pengujian kualitas otomatis mencakup load, transform, gold grain, dan immutability.",
+      "enDesc": "Sixteen automated verification assertions covering load parity, transform bounds, grain, and Bronze immutability."
+    }
+  ],
+  "validationChecks": [
+    {
+      "stage": "Load",
+      "check": "extract_trips_loaded_exact",
+      "passed": true,
+      "actual": "5028584",
+      "expected": "5028584",
+      "idNote": "Jumlah baris raw.trip_rows di DuckDB cocok dengan hasil Extract.",
+      "enNote": "Raw rows in raw.trip_rows match extracted CSV source count exactly."
+    },
+    {
+      "stage": "Load",
+      "check": "extract_gbfs_loaded_exact",
+      "passed": true,
+      "actual": "4647",
+      "expected": "4647",
+      "idNote": "Jumlah payload raw.gbfs_payloads di DuckDB cocok dengan file hasil Extract.",
+      "enNote": "Raw payloads in raw.gbfs_payloads match extracted GBFS archive count."
+    },
+    {
+      "stage": "Load",
+      "check": "ingest_manifest_complete",
+      "passed": true,
+      "actual": "4656",
+      "expected": "4656",
+      "idNote": "Semua file CSV dan GBFS tercatat pada ops.ingest_manifest.",
+      "enNote": "All 9 CSV archives and 4,647 GBFS snapshots recorded in ops.ingest_manifest."
+    },
+    {
+      "stage": "Raw Preservation",
+      "check": "raw_trip_rows_preserved_after_transform",
+      "passed": true,
+      "actual": "5028584:8767227224086831502",
+      "expected": "5028584:8767227224086831502",
+      "idNote": "Jumlah baris dan content fingerprint raw.trip_rows identik sebelum & sesudah Transform.",
+      "enNote": "Row count and XOR content hash of raw.trip_rows remain unchanged after SQL transformations."
+    },
+    {
+      "stage": "Raw Preservation",
+      "check": "raw_gbfs_payloads_preserved_after_transform",
+      "passed": true,
+      "actual": "4647:18188462167435148083",
+      "expected": "4647:18188462167435148083",
+      "idNote": "Jumlah payload dan content fingerprint raw.gbfs_payloads identik sebelum & sesudah Transform.",
+      "enNote": "Payload count and XOR content hash of raw.gbfs_payloads remain unchanged after SQL transformations."
+    },
+    {
+      "stage": "Architecture",
+      "check": "schemas_strictly_separated",
+      "passed": true,
+      "actual": "core,mart,ops,raw",
+      "expected": "core,mart,ops,raw",
+      "idNote": "Lapisan Bronze (raw), Silver (core), Gold (mart), dan kontrol (ops) tersimpan terpisah.",
+      "enNote": "Bronze (raw), Silver (core), Gold (mart), and Control (ops) schemas stored separately."
+    },
+    {
+      "stage": "Transform",
+      "check": "silver_trip_reconciliation_exact",
+      "passed": true,
+      "actual": "132986",
+      "expected": "132986",
+      "idNote": "Selisih raw_rows - clean_rows tepat sama dengan total baris tersisih dari aturan cleaning.",
+      "enNote": "Dropped rows equal raw_rows minus clean_rows with zero unexplained leakage."
+    },
+    {
+      "stage": "Transform",
+      "check": "silver_trip_ride_id_unique",
+      "passed": true,
+      "actual": "4895598",
+      "expected": "4895598",
+      "idNote": "Grain core.fact_trip unik 1 baris per ride_id.",
+      "enNote": "Grain of core.fact_trip verified at exactly one row per ride_id."
+    },
+    {
+      "stage": "Transform",
+      "check": "silver_trip_ride_id_not_null",
+      "passed": true,
+      "actual": "0",
+      "expected": "0",
+      "idNote": "Tidak ada ride_id NULL pada core.fact_trip.",
+      "enNote": "Zero NULL ride_id values remain in core.fact_trip."
+    },
+    {
+      "stage": "Transform",
+      "check": "silver_trip_duration_bounds",
+      "passed": true,
+      "actual": "0",
+      "expected": "0",
+      "idNote": "Seluruh durasi perjalanan berada dalam rentang 1..1440 menit.",
+      "enNote": "Zero trips violate the 1 to 1,440 minute duration bounds."
+    },
+    {
+      "stage": "Transform",
+      "check": "silver_station_grain_unique",
+      "passed": true,
+      "actual": "0",
+      "expected": "0",
+      "idNote": "Grain core.fact_station_snapshot unik per (snapshot_utc, station_id).",
+      "enNote": "Grain of core.fact_station_snapshot unique per (snapshot_utc, station_id)."
+    },
+    {
+      "stage": "Transform",
+      "check": "silver_station_id_not_null",
+      "passed": true,
+      "actual": "0",
+      "expected": "0",
+      "idNote": "Tidak ada station_id NULL pada core.fact_station_snapshot.",
+      "enNote": "Zero NULL station_id values present in core.fact_station_snapshot."
+    },
+    {
+      "stage": "Transform",
+      "check": "silver_station_window_partition_exact",
+      "passed": true,
+      "actual": "9652644",
+      "expected": "9652644",
+      "idNote": "Penjumlahan baris in_collection_window + out_of_window sama dengan total core.fact_station_snapshot.",
+      "enNote": "In-window plus out-of-window rows sum exactly to core.fact_station_snapshot total."
+    },
+    {
+      "stage": "Transform",
+      "check": "silver_low_stock_null_consistency",
+      "passed": true,
+      "actual": "0",
+      "expected": "0",
+      "idNote": "Observasi dengan valid_stock=FALSE wajib memiliki low_stock=NULL.",
+      "enNote": "Every observation with valid_stock=FALSE preserves low_stock=NULL."
+    },
+    {
+      "stage": "Gold",
+      "check": "gold_station_morning_one_row_per_station",
+      "passed": true,
+      "actual": "2083/2083",
+      "expected": "2083",
+      "idNote": "mart.station_morning tetap 1 baris per station_id (left join profil tidak menggandakan baris).",
+      "enNote": "mart.station_morning retains exactly 1 row per station_id after left joining profiles."
+    },
+    {
+      "stage": "Gold",
+      "check": "gold_trip_station_activity_one_row_per_id",
+      "passed": true,
+      "actual": "1957",
+      "expected": "1957",
+      "idNote": "mart.v_trip_station_activity tepat 1 baris per ID stasiun historis.",
+      "enNote": "mart.v_trip_station_activity produces 1 unique row per historical station_id."
+    }
+  ],
+  "sqlExcerpts": {
+    "bronzeStruct": "-- DuckDB C++ parallel JSON ingestion into Bronze nested STRUCT (VARCHAR leaves)\nCREATE OR REPLACE TABLE raw.gbfs_payloads (\n    payload_seq BIGINT,\n    source_series VARCHAR,\n    source_file VARCHAR,\n    compressed_bytes BIGINT,\n    compressed_sha256 VARCHAR,\n    ingested_utc TIMESTAMPTZ,\n    schema_version_raw VARCHAR,\n    snapshot_utc_raw VARCHAR,\n    status_raw STRUCT(last_updated VARCHAR, data STRUCT(stations STRUCT(\n        station_id VARCHAR, num_bikes_available VARCHAR, num_docks_available VARCHAR,\n        is_installed VARCHAR, is_renting VARCHAR, is_returning VARCHAR, last_reported VARCHAR\n    )[])),\n    information_raw STRUCT(last_updated VARCHAR, data STRUCT(stations STRUCT(\n        station_id VARCHAR, name VARCHAR, short_name VARCHAR,\n        lat VARCHAR, lon VARCHAR, capacity VARCHAR\n    )[]))\n);",
+    "silverTrips": "-- 3. Deduplicate exact copies (keep first by source_file) and drop conflicting IDs + null ride_id\nCREATE OR REPLACE TEMP TABLE _deduplicated_trips AS\nSELECT t.*\nFROM _typed_trips t\nWHERE t.ride_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM _duplicate_trip_ids d WHERE d.ride_id = t.ride_id)\nUNION ALL\nSELECT * EXCLUDE (rn)\nFROM ( SELECT t.*, row_number() OVER (PARTITION BY t.ride_id ORDER BY t.source_file) AS rn FROM _typed_trips t INNER JOIN _duplicate_trip_ids d ON d.ride_id = t.ride_id AND d.variants = 1\n)\nWHERE rn = 1; -- 4. Validate timestamps, categories, duration (1..1440 min), and period (Jan-Sep 2026)\nCREATE OR REPLACE TEMP VIEW _valid_time_trips AS\nSELECT *, date_diff('microseconds', started_at, ended_at) / 60000000.0 AS duration_min\nFROM _deduplicated_trips\nWHERE started_at IS NOT NULL AND ended_at IS NOT NULL AND member_casual IN ('member', 'casual') AND rideable_type IS NOT NULL; CREATE OR REPLACE TEMP VIEW _valid_duration_trips AS\nSELECT *\nFROM _valid_time_trips\nWHERE duration_min BETWEEN 1 AND 1440; CREATE OR REPLACE TABLE core.fact_trip AS\nSELECT ride_id, rideable_type, started_at, ended_at, start_station_name, start_station_id, end_station_name, end_station_id, start_lat, start_lng, end_lat, end_lng, member_casual, source_file, duration_min, cast(started_at AS DATE) AS ride_date, hour(started_at) AS ride_hour, isodow(started_at) - 1 AS day_of_week, isodow(started_at) >= 6 AS is_weekend, strftime(started_at, '%Y-%m') AS ride_month, (start_station_id IS NOT NULL AND end_station_id IS NOT NULL) AS has_station_ids\nFROM _valid_duration_trips\nWHERE (started_at >= TIMESTAMP '2026-01-01' AND started_at < TIMESTAMP '2026-10-01') OR (ended_at >= TIMESTAMP '2026-01-01' AND ended_at < TIMESTAMP '2026-10-01');",
+    "silverScdAndMap": "CREATE OR REPLACE TABLE core.dim_station_version AS\nWITH ordered AS ( SELECT station_id, station_name, short_name, lat, lon, capacity, snapshot_utc, CASE WHEN LAG(snapshot_utc) OVER w IS NULL OR LAG(station_name) OVER w IS DISTINCT FROM station_name OR LAG(short_name) OVER w IS DISTINCT FROM short_name OR LAG(lat) OVER w IS DISTINCT FROM lat OR LAG(lon) OVER w IS DISTINCT FROM lon OR LAG(capacity) OVER w IS DISTINCT FROM capacity THEN 1 ELSE 0 END AS is_new_version FROM core.fact_station_snapshot WHERE has_station_metadata IS TRUE WINDOW w AS (PARTITION BY station_id ORDER BY snapshot_utc)\n),\nversioned AS ( SELECT *, SUM(is_new_version) OVER ( PARTITION BY station_id ORDER BY snapshot_utc ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW ) AS version_num FROM ordered\n),\ngrouped AS ( SELECT station_id, version_num, ANY_VALUE(station_name) AS station_name, ANY_VALUE(short_name) AS short_name, ANY_VALUE(lat) AS lat, ANY_VALUE(lon) AS lon, ANY_VALUE(capacity) AS capacity, MIN(snapshot_utc) AS valid_from_utc, MAX(snapshot_utc) AS last_seen_utc, COUNT(*) AS snapshot_count FROM versioned GROUP BY station_id, version_num\n)\nSELECT station_id, version_num, station_name, short_name, lat, lon, capacity, valid_from_utc, LEAD(valid_from_utc) OVER (PARTITION BY station_id ORDER BY version_num) AS valid_to_utc, last_seen_utc, snapshot_count, (LEAD(valid_from_utc) OVER (PARTITION BY station_id ORDER BY version_num) IS NULL) AS is_current\nFROM grouped\nORDER BY station_id, version_num;",
+    "goldMorningMart": "CREATE OR REPLACE TABLE mart.station_morning AS\nWITH obs_with_profile AS ( SELECT s.station_id, s.station_name, s.short_name, s.lat, s.lon, s.capacity, s.snapshot_utc, s.num_bikes_available, s.num_docks_available, s.low_stock, s.fresh_at_collection, s.operational, s.valid_stock, s.station_age_seconds, p.avg_departures, p.avg_arrivals, p.avg_net_outflow, p.profile_period FROM core.fact_station_snapshot s LEFT JOIN core.station_hourly_profile p ON p.gbfs_station_id = s.station_id AND p.day_of_week = s.day_of_week AND p.ride_hour = s.ride_hour WHERE s.in_collection_window IS TRUE\n),\nagg AS ( SELECT station_id, ARG_MAX( STRUCT_PACK( station_name := station_name, short_name := short_name, lat := lat, lon := lon, capacity := capacity ), snapshot_utc ) AS metadata, MAX(snapshot_utc) AS latest_snapshot_utc, COUNT(DISTINCT snapshot_utc) AS snapshots_in_window, ROUND(AVG(num_bikes_available), 2) AS avg_bikes_available, ROUND(AVG(num_docks_available), 2) AS avg_docks_available, MIN(num_bikes_available) AS min_bikes_available, MAX(num_bikes_available) AS max_bikes_available, COUNT(*) FILTER (WHERE low_stock IS TRUE) AS low_stock_observations, COUNT(low_stock) AS valid_stock_observations, COUNT(*) FILTER (WHERE fresh_at_collection IS TRUE) AS fresh_observations, COUNT(*) FILTER (WHERE fresh_at_collection IS FALSE) AS stale_observations, COUNT(*) FILTER (WHERE operational IS TRUE) AS operational_observations, COUNT(*) AS total_observations, ROUND(AVG(station_age_seconds), 2) AS avg_station_age_seconds, ROUND(AVG(avg_departures), 4) AS avg_hist_departures, ROUND(AVG(avg_arrivals), 4) AS avg_hist_arrivals, ROUND(AVG(avg_net_outflow), 4) AS avg_hist_net_outflow, ANY_VALUE(profile_period) AS profile_period FROM obs_with_profile GROUP BY station_id\n)\nSELECT a.station_id, a.metadata.station_name AS station_name, a.metadata.short_name AS short_name, a.metadata.lat AS lat, a.metadata.lon AS lon, a.metadata.capacity AS capacity, a.latest_snapshot_utc, a.snapshots_in_window, a.avg_bikes_available, a.avg_docks_available, a.min_bikes_available, a.max_bikes_available, a.low_stock_observations, a.valid_stock_observations, ROUND(100.0 * a.low_stock_observations / NULLIF(a.valid_stock_observations, 0), 2) AS low_stock_pct, a.fresh_observations, a.stale_observations, a.operational_observations, a.total_observations, a.avg_station_age_seconds, coalesce(m.mapping_status, 'unmapped') AS mapping_status, m.hist_station_id, (coalesce(m.mapping_status, 'unmapped') = 'mapped' AND a.avg_hist_departures IS NOT NULL) AS profile_available, a.avg_hist_departures, a.avg_hist_arrivals, a.avg_hist_net_outflow, a.profile_period\nFROM agg a\nLEFT JOIN core.station_id_mapping m ON m.gbfs_station_id = a.station_id\nORDER BY low_stock_pct DESC NULLS LAST, a.station_id;"
+  }
+}
